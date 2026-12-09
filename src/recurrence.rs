@@ -17,7 +17,7 @@ pub struct Window {
 }
 
 impl Window {
-    /// From `now` for `days` days ahead (default horizon: 90, see [`limits`]).
+    /// From `now` for `days` days ahead (default horizon: 90, see [`crate::limits::Limits`]).
     pub fn next_days(now: DateTime<Utc>, days: u32) -> Self {
         Self {
             from: now,
@@ -34,8 +34,8 @@ pub struct Recurrence {
     pub exdates: Vec<DateTime<Utc>>,
 }
 
-/// Returns the occurences of `base` that overlap `window`. Never returns more than
-/// `limits.max_occurences`; going over is an error, not a silent cut-off.
+/// Returns the occurrences of `base` that overlap `window`. Never returns more than
+/// `limits.max_occurrences`; going over is an error, not a silent cut-off.
 pub fn expand(
     base: &ExternalEvent,
     rule: &Recurrence,

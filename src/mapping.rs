@@ -62,14 +62,14 @@ pub struct SourceConfig {
     pub limits: Limits,
 }
 
-impl SorceConfig {
+impl SourceConfig {
     /// Set for Busy-only and default limits; set `detail` / `limits` afterwards to change them
     pub fn new(
         id: impl Into<String>,
         kind: SourceKind,
         url: SourceUrl,
         lawyer_id: i64,
-        fallback_tx: &str,
+        fallback_tz: &str,
     ) -> Result<Self> {
         Ok(Self {
             id: id.into(),

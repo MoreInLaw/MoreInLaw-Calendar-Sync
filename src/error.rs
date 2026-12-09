@@ -24,7 +24,7 @@ pub enum Limit {
 }
 
 /// Everything that can go wrong in a sync run.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
 #[non_exhaustive]
 pub enum Error {
     /// The source body is not valid `format` (e.g. `"ics"`). `reason` is fixed text written
@@ -59,8 +59,6 @@ pub enum Error {
     })]
     Target { status: Option<u16> },
 }
-
-impl std::error::Error for Error {}
 
 #[cfg(test)]
 mod tests {

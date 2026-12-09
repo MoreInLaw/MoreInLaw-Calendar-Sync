@@ -19,18 +19,18 @@ pub trait ReadSource {
     fn parse(&self, bytes: &[u8], config: &SourceConfig) -> Result<Vec<ExternalEvent>>;
 }
 
-/// The `external_id`` for one occurence of a recurring event: each occurence is its own block.
-pub fn occurence_id(uid: &str, original_start: DateTime<Utc>) -> String {
+/// The `external_id` for one occurrence of a recurring event: each occurrence is its own block.
+pub fn occurrence_id(uid: &str, original_start: DateTime<Utc>) -> String {
     format!(
-        "{uid}{OCCURENCE_SEP}{}",
+        "{uid}{OCCURRENCE_SEP}{}",
         original_start.format("%Y%m%dT%H%M%SZ")
     )
 }
 
-/// The source's own UID, with any occurence suffix removed.
+/// The source's own UID, with any occurrence suffix removed.
 pub fn base_uid(external_id: &str) -> &str {
     external_id
-        .split(OCCURENCE_SEP)
+        .split(OCCURRENCE_SEP)
         .next()
         .unwrap_or(external_id)
 }
@@ -69,7 +69,7 @@ mod tests {
             "website",
             SourceKind::Ics,
             SourceUrl::new("https://example.test/cal.ics"),
-            "lawyer-1",
+            1,
             "Asia/Manila",
         )
         .unwrap()

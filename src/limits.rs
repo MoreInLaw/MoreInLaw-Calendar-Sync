@@ -9,8 +9,8 @@ pub struct Limits {
     pub max_bytes: usize,
     ///most events a source may list (before recurrence expansion)
     pub max_events: usize,
-    ///most occurences one recurring event may expand into
-    pub max_occurences: usize,
+    ///most occurrences one recurring event may expand into
+    pub max_occurrences: usize,
     /// how many days ahead recurring events are expanded
     pub horizon_days: u32,
 }
@@ -20,7 +20,7 @@ impl Default for Limits {
         Self {
             max_bytes: 5 * 1024 * 1024,
             max_events: 10_000,
-            max_occurences: 5_000,
+            max_occurrences: 5_000,
             horizon_days: 90,
         }
     }
@@ -35,8 +35,8 @@ impl Limits {
         check(count, self.max_events, Limit::Events)
     }
 
-    pub fn check_occurences(&self, count: usize) -> Result<()> {
-        check(count, self.max_occurences, Limit::Occurences)
+    pub fn check_occurrences(&self, count: usize) -> Result<()> {
+        check(count, self.max_occurrences, Limit::Occurrences)
     }
 }
 

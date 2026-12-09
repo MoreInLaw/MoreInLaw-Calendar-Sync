@@ -1,7 +1,6 @@
 /target
 
-REQUIREMENTS.md
-scaffold.md
+.plan/*
 
 # Added by cargo
 #
