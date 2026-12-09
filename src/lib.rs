@@ -1,14 +1,25 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
+//! Reads a law firm's existing calendar (ICS, CSV or JSON) and turns it into busy blocks for
+//! every MoreInLaw instance the firm is connected to. Opt-in two-way sync also writes
+//! MoreInLaw's own bookings into a calendar the firm authorises.
+//!
+//! No database code lives here: the caller supplies storage. See `REQUIREMENTS.md` for the
+//! full model.
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+pub mod diff;
+pub mod error;
+pub mod event;
+pub mod limits;
+pub mod mapping;
+pub mod origin;
+pub mod recurrence;
+pub mod source;
+pub mod store;
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
-}
+pub use diff::{Changes, diff};
+pub use error::{Error, Result};
+pub use event::{Detail, EventStatus, ExternalEvent};
+pub use limits::Limits;
+pub use mapping::{DetailLevel, SourceConfig, SourceKind, SourceUrl};
+pub use origin::OriginMarker;
+pub use source::ReadSource;
+pub use store::{MemoryStore, Store, SyncState};
