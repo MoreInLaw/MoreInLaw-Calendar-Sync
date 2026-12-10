@@ -22,4 +22,5 @@ pub use limits::Limits;
 pub use mapping::{DetailLevel, SourceConfig, SourceKind, SourceUrl};
 pub use origin::OriginMarker;
 pub use source::ReadSource;
+pub use source::ics::IcsSource;
 pub use store::{MemoryStore, Store, SyncState};
