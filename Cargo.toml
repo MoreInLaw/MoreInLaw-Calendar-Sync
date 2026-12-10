@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
-description = "Reads a law firm's existing calendar into every MoreInLaw instance as busy blocks, with opt-in two-way sync."
+description = "Reads a law firm's existing calendar into every MoreInLaw instance as busy blocks."
 repository = "https://github.com/MoreInLaw/MoreInLaw-Calendar-Sync"
 readme = "README.md"
 keywords = ["calendar", "ical", "sync", "moreinlaw"]
@@ -12,7 +12,7 @@ categories = ["date-and-time"]
 exclude = ["/.plan", "/REQUIREMENTS.md", "/.ngit", "/scripts"]
 
 [features]
-default = ["fetch", "kernel"]
+default = ["fetch"]
 fetch = ["dep:reqwest", "dep:tokio"]
 kernel = ["dep:moreinlaw-kernel"]
 sync = ["dep:libdav", "fetch"]

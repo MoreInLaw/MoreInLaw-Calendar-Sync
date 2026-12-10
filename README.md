@@ -9,8 +9,6 @@ By default it only **reads** the firm's calendar. A firm can opt in to **two-way
 writes MoreInLaw's own bookings into a calendar the firm has authorised. Even then it never edits or
 deletes an event the firm created.
 
-The full model, requirements and open decisions are in [`REQUIREMENTS.md`](REQUIREMENTS.md).
-
 ## How it fits
 
 ```
@@ -49,8 +47,6 @@ built-in booking and calendar screens read only the database.
 | Feature | Default | Adds |
 |---|---|---|
 | `fetch` | yes | Fetching calendars over HTTP (respects `ETag` / `Last-Modified`) |
-| `kernel` | yes | Mapping blocks onto MoreInLaw's 50-minute slots using `moreinlaw-kernel` |
-| `sync` | no | Two-way: write adapters (CalDAV first; Google Calendar and Strapi planned) |
 
 ```toml
 moreinlaw-calendar-sync = "0.1"
@@ -66,6 +62,7 @@ moreinlaw-calendar-sync = { version = "0.1", features = ["sync"] }
 | `origin` | `OriginMarker` and `is_moreinlaw_origin`: recognising events MoreInLaw wrote itself |
 | `mapping` | `SourceConfig` (one calendar mapped to one lawyer), `DetailLevel`, time-zone conversion |
 | `source` | `ReadSource`, the trait every reader (ICS, CSV, JSON) implements |
+| `fetch` | HTTP fetching (`fetch` feature): `client`, with `ETag` / `Last-Modified` caching and a size limit |
 | `recurrence` | Expanding repeating events over the next 90 days |
 | `diff` | `diff` and `Changes`: what to add, change or remove since the last run |
 | `store` | `Store`, the storage trait the caller implements, and `MemoryStore` for tests and dry runs |
