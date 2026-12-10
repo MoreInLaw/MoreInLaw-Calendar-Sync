@@ -84,3 +84,15 @@ expansion, HTTP fetching, slot mapping, the two-way writers and the command-line
 cargo test
 cargo test --all-features
 ```
+
+## Command line
+
+Only `--dry-run` exists so far. It reads one ICS calendar and prints the busy blocks it would
+import, writing nothing:
+```bash
+    moreinlaw-calendar-sync --dry-run calendar.ics
+    moreinlaw-calendar-sync --dry-run "https://calendar.google.com/calendar/ical/.../basic.ics" --tz Asia/Manila
+```
+
+`--full` also prints event titles. A secret calendar link typed on the command line ends up in
+your shell history, so prefer a downloaded file for private calendars.

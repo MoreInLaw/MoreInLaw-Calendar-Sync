@@ -117,7 +117,7 @@ fn header_text(headers: &HeaderMap, name: HeaderName) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use wiremock::matchers::{header, method, path};
+    use wiremock::matchers::{header, headers, method, path};
     use wiremock::{Mock, MockServer, ResponseTemplate};
 
     fn url(server: &MockServer) -> SourceUrl {
@@ -168,7 +168,10 @@ mod tests {
         let server = MockServer::start().await;
         Mock::given(method("GET"))
             .and(header("If-None-Match", "\"v1\""))
-            .and(header("If-Modified-Since", "Wed, 09 Dec 2026 00:00:00 GMT"))
+            .and(headers(
+                "If-Modified-Since",
+                vec!["Wed", "09 Dec 2026 00:00:00 GMT"],
+            ))
             .respond_with(ResponseTemplate::new(304))
             .expect(1)
             .mount(&server)
