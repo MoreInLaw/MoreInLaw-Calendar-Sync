@@ -12,11 +12,25 @@ use crate::origin::is_moreinlaw_origin;
 /// Separates a source UID from the original start of one occurrence of a recurring event.
 pub const OCCURRENCE_SEP: char = '#';
 
+pub mod ics;
+
 /// Turns one source's raw bytes into events
 pub trait ReadSource {
-    /// Parses `bytes` into events with UTC times. Implementations should check
-    /// `config.limits.check_bytes` first and pass their result through [`finish`].
-    fn parse(&self, bytes: &[u8], config: &SourceConfig) -> Result<Vec<ExternalEvent>>;
+    /// Parses `bytes` into events with UTC times, treating `now` as the current time: recurring
+    /// events are expanded for `[now - lookback, now + horizon)` (see [`crate::Limits`]).
+    /// Implementations should check `config.limits.check_bytes` first and pass their result
+    /// through [`finish`]. Tests call this with a fixed `now`.
+    fn parse_at(
+        &self,
+        bytes: &[u8],
+        config: &SourceConfig,
+        now: DateTime<Utc>,
+    ) -> Result<Vec<ExternalEvent>>;
+
+    /// [`ReadSource::parse_at`] with the real clock.
+    fn parse(&self, bytes: &[u8], config: &SourceConfig) -> Result<Vec<ExternalEvent>> {
+        self.parse_at(bytes, config, Utc::now())
+    }
 }
 
 /// The `external_id` for one occurrence of a recurring event: each occurrence is its own block.

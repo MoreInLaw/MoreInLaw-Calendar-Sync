@@ -108,7 +108,20 @@ pub fn all_day_window(date: NaiveDate, tz: Tz) -> Result<(DateTime<Utc>, DateTim
     let next = date.succ_opt().ok_or(Error::Time {
         reason: "date out of range",
     })?;
-    Ok((start_of_day(date, tz)?, start_of_day(next, tz)?))
+    day_range(date, next, tz)
+}
+
+pub fn day_range(
+    first: NaiveDate,
+    end_exclusive: NaiveDate,
+    tz: Tz,
+) -> Result<(DateTime<Utc>, DateTime<Utc>)> {
+    if end_exclusive <= first {
+        return Err(Error::Time {
+            reason: "end before start",
+        });
+    }
+    Ok((start_of_day(first, tz)?, start_of_day(end_exclusive, tz)?))
 }
 
 /// Midnight, or the first hour that exists if the zone skips midnight on that day
@@ -122,6 +135,12 @@ fn start_of_day(date: NaiveDate, tz: Tz) -> Result<DateTime<Utc>> {
     Err(Error::Time {
         reason: "no valid start of day",
     })
+}
+
+/// The IANA zone named by `tzid`, or `fallback` when the name isn't one (Outlook writes
+/// Windows names such as `Singapore Standard Time`).
+pub fn resolve_tz(tzid: &str, fallback: Tz) -> Tz {
+    tzid.trim().parse::<Tz>().unwrap_or(fallback)
 }
 
 #[cfg(test)]
@@ -180,5 +199,29 @@ mod tests {
     fn debug_hides_the_url() {
         let url = SourceUrl::new("https://calendar.example/secret-token.ics");
         assert!(!format!("{url:?}").contains("secret-token"));
+    }
+
+    #[test]
+    fn three_day_range_across_spring_forward_is_71_hours() {
+        let tz = parse_tz("America/New_York").unwrap();
+        let first = NaiveDate::from_ymd_opt(2026, 3, 7).unwrap();
+        let end = NaiveDate::from_ymd_opt(2026, 3, 10).unwrap();
+        let (s, e) = day_range(first, end, tz).unwrap();
+        assert_eq!(e - s, Duration::hours(71));
+    }
+
+    #[test]
+    fn empty_or_backwards_day_range_is_an_error() {
+        let tz = parse_tz("Asia/Manila").unwrap();
+        let d = NaiveDate::from_ymd_opt(2026, 12, 9).unwrap();
+        assert!(day_range(d, d, tz).is_err());
+    }
+
+    #[test]
+    fn resolve_tz_uses_iana_name_else_fallback() {
+        let manila = parse_tz("Asia/Manila").unwrap();
+        let berlin = parse_tz("Europe/Berlin").unwrap();
+        assert_eq!(resolve_tz("Europe/Berlin", manila), berlin);
+        assert_eq!(resolve_tz("Singapore Standard Time", manila), manila);
     }
 }

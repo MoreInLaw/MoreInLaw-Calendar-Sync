@@ -13,6 +13,8 @@ pub struct Limits {
     pub max_occurrences: usize,
     /// how many days ahead recurring events are expanded
     pub horizon_days: u32,
+    /// how many days back events are still kept, so this week's external blocks stay visible
+    pub lookback_days: u32,
 }
 
 impl Default for Limits {
@@ -22,6 +24,7 @@ impl Default for Limits {
             max_events: 10_000,
             max_occurrences: 5_000,
             horizon_days: 90,
+            lookback_days: 7,
         }
     }
 }
@@ -63,5 +66,9 @@ mod tests {
     #[test]
     fn default_horizon_is_90_days() {
         assert_eq!(Limits::default().horizon_days, 90);
+    }
+    #[test]
+    fn default_lookback_is_7_days() {
+        assert_eq!(Limits::default().lookback_days, 7);
     }
 }
