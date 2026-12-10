@@ -35,9 +35,9 @@ built-in booking and calendar screens read only the database.
   imported back as busy blocks.
 - **Busy-only by default.** Only start and end times reach the instance. Titles and meeting links
   are kept only if the firm opts in.
-- **Safe on failure.** An unchanged calendar causes no changes. A calendar that goes unreachable
-  keeps its last good blocks and shows a "last synced" warning instead of clearing the lawyer's
-  schedule.
+- **Safe on failure.** A feed that is too large, malformed or over the limits is rejected with an
+  error instead of being partly imported. Keeping the last good blocks when a calendar is
+  unreachable comes with the sync run (planned).
 - **Private.** Calendar links are treated as passwords. Errors and logs never contain links, event
   titles or client names.
 - **No database code.** The caller supplies storage by implementing the `Store` trait.
@@ -50,8 +50,6 @@ built-in booking and calendar screens read only the database.
 
 ```toml
 moreinlaw-calendar-sync = "0.1"
-# two-way:
-moreinlaw-calendar-sync = { version = "0.1", features = ["sync"] }
 ```
 
 ## Modules
