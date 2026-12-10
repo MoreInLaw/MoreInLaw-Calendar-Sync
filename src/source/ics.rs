@@ -384,7 +384,7 @@ fn expand_master(
 ///
 /// UTC and IANA-zoned starts go through `icalendar`. Floating, date-only and Outlook-zoned
 /// starts are written out by hand without any zone, because a `TZID` that isn't an IANA name
-/// would make `rrule` reject the whole set; `recurrence::occurrences` then re-anchors them.
+/// would make `rrule` reject the whole set; `recurrence::expand` then re-anchors them.
 fn recurrence_set(event: &Event, t: &Times) -> Result<RRuleSet> {
     let bad = Error::Parse {
         format: "ics",

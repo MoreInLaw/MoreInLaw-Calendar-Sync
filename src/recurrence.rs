@@ -57,9 +57,6 @@ pub enum StartKind {
 /// Going over `limits.max_occurrences`, or `rrule`'s own iteration cap, is
 /// `Error::Limit(Occurrences)`: never a silent cut-off. A re-anchored time that falls in a
 /// daylight-saving gap is left out.
-
-/// Returns the occurrences of `base` that overlap `window`. Never returns more than
-/// `limits.max_occurrences`; going over is an error, not a silent cut-off.
 pub fn expand(
     set: &RRuleSet,
     kind: StartKind,
