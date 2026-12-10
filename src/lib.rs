@@ -8,6 +8,7 @@
 pub mod diff;
 pub mod error;
 pub mod event;
+pub mod fetch;
 pub mod limits;
 pub mod mapping;
 pub mod origin;

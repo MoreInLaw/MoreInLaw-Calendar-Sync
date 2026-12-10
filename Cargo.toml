@@ -32,3 +32,4 @@ chrono-tz = "0.10.4"
 
 [dev-dependencies]
 tokio = { version = "1.54.1", features = ["macros", "rt"]}
+wiremock = "0.6.5"
