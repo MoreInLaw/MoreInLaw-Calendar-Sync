@@ -9,7 +9,7 @@ repository = "https://github.com/MoreInLaw/MoreInLaw-Calendar-Sync"
 readme = "README.md"
 keywords = ["calendar", "ical", "sync", "moreinlaw"]
 categories = ["date-and-time"]
-exclude = ["/.plan", "/REQUIREMENTS.md"]
+exclude = ["/.plan", "/REQUIREMENTS.md", "/.ngit", "/scripts"]
 
 [features]
 default = ["fetch", "kernel"]
@@ -33,7 +33,4 @@ tokio = { version = "1.54.1", features = ["macros", "rt", "net", "time"], option
 
 [dev-dependencies]
 tokio = { version = "1.54.1", features = ["macros", "rt", "net", "time"]}
-
 wiremock = "0.6.5"
-
-exclude = ["/.plan", "/REQUIREMENTS.md", "/.ngit", "/scripts"]
