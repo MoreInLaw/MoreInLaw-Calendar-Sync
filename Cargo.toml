@@ -35,3 +35,5 @@ tokio = { version = "1.54.1", features = ["macros", "rt", "net", "time"], option
 tokio = { version = "1.54.1", features = ["macros", "rt", "net", "time"]}
 
 wiremock = "0.6.5"
+
+exclude = ["/.plan", "/REQUIREMENTS.md", "/.ngit", "/scripts"]
