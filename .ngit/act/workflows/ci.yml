@@ -1,0 +1,55 @@
+# CI for pushes and pull requests on gitworkshop, run by ngit-ci on the team's
+# coordinator on ci-server. How that coordinator works, and what it refuses, is
+# in MoreInLaw - Offline's mil-offline/docs/ci/NGIT_CI.md.
+#
+# Everything is in scripts/check.sh, so a laptop runs exactly what CI runs:
+# rustfmt, clippy and the tests with no features, the defaults and all
+# features, then rustdoc, all with warnings as errors.
+#
+# The coordinator fails, before running anything, a job that declares
+# `container:`, `services:` or a job-level `uses:`. actions/checkout must stay:
+# act handles it locally, and it is the step that copies the files in.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  rust:
+    name: Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Incremental data only pays off across local edits, and it swells the
+      # target directory that is cached below.
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install Rust
+        run: |
+          if ! command -v cargo >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup component add rustfmt clippy
+
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: calendar-sync-v1-${{ hashFiles('Cargo.lock') }}
+
+      - name: Check
+        run: bash scripts/check.sh
