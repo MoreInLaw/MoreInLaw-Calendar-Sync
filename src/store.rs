@@ -20,8 +20,14 @@ pub struct SyncState {
     pub last_modified: Option<String>,
     /// Last fully successful run. Drives the "last synced" warning
     pub last_ok: Option<DateTime<Utc>>,
+    /// Last run that fetched and parsed the whole body (not a 304). Once this is a day old the
+    /// next run fetches in full again, so recurring events keep expanding forward.
+    pub last_full: Option<DateTime<Utc>>,
 }
 
+/// Applies one run's changes. A database store should do this in one transaction, so
+/// readers never see half a schedule. If it fails, the next run diffs against whatever is
+/// stored and repairs it.
 ///Where the blocks of each source are kept between runs.
 pub trait Store: Send + Sync {
     ///The blocks currently stored for `source_id`

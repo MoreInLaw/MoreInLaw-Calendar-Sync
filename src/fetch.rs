@@ -180,7 +180,7 @@ mod tests {
         let state = SyncState {
             etag: Some("\"v1\"".into()),
             last_modified: Some("Wed, 09 Dec 2026 00:00:00 GMT".into()),
-            last_ok: None,
+            ..SyncState::default()
         };
         let got = fetch(&client(), &url(&server), &state, &Limits::default())
             .await

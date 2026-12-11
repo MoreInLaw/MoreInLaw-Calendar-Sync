@@ -1,9 +1,8 @@
-//! Reads a law firm's existing calendar (ICS, CSV or JSON) and turns it into busy blocks for
-//! every MoreInLaw instance the firm is connected to. Opt-in two-way sync also writes
-//! MoreInLaw's own bookings into a calendar the firm authorises.
+//! Reads a law firm's existing calendar (ICS today; CSV and JSON planned) and turns it into busy
+//! blocks for every MoreInLaw instance the firm is connected to. Two-way sync is planned.
 //!
-//! No database code lives here: the caller supplies storage. See `REQUIREMENTS.md` for the
-//! full model.
+//! No database code lives here: the caller supplies storage by implementing [`Store`], then
+//! calls [`sync_source`] for each connected source on its own schedule.
 
 pub mod diff;
 pub mod error;
@@ -27,3 +26,7 @@ pub use store::{MemoryStore, Store, SyncState};
 
 #[cfg(feature = "fetch")]
 pub mod fetch;
+#[cfg(feature = "fetch")]
+pub mod sync;
+#[cfg(feature = "fetch")]
+pub use sync::{SyncOutcome, sync_source, sync_source_at};

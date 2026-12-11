@@ -4,9 +4,9 @@
 
 use chrono::{DateTime, Utc};
 
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::event::ExternalEvent;
-use crate::mapping::{DetailLevel, SourceConfig};
+use crate::mapping::{DetailLevel, SourceConfig, SourceKind};
 use crate::origin::is_moreinlaw_origin;
 
 /// Separates a source UID from the original start of one occurrence of a recurring event.
@@ -47,6 +47,21 @@ pub fn base_uid(external_id: &str) -> &str {
         .split(OCCURRENCE_SEP)
         .next()
         .unwrap_or(external_id)
+}
+
+/// Parses `bytes` with the reader for `config.kind`, treating `now` as the current time.
+pub fn read(bytes: &[u8], config: &SourceConfig, now: DateTime<Utc>) -> Result<Vec<ExternalEvent>> {
+    match config.kind {
+        SourceKind::Ics => ics::IcsSource.parse_at(bytes, config, now),
+        SourceKind::Csv => Err(Error::Parse {
+            format: "csv",
+            reason: "reader not available yet",
+        }),
+        SourceKind::Json => Err(Error::Parse {
+            format: "json",
+            reason: "reader not available yet",
+        }),
+    }
 }
 
 /// Steps every adapter must end with, so they behave the same:
