@@ -52,7 +52,7 @@ built-in booking and calendar screens read only the database.
 Planned: a `kernel` feature (mapping events to 50-minute slots) and a `sync` feature (two-way).
 
 ```toml
-moreinlaw-calendar-sync = "0.1"
+moreinlaw-calendar-sync = "0.2"
 ```
 
 ## Modules
